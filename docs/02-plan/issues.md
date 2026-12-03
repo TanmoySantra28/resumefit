@@ -14,7 +14,7 @@
 
 ## [Stage 4] Validate uploads and bound request resources
 
-**Description:** Enforce DOCX extension, MIME, 10 MiB size, archive integrity/safety, job-description presence, and 20,000-character limit before processing.
+**Description:** Enforce DOCX extension, MIME, 2 MiB size, archive integrity/safety, job-description presence, and 20,000-character limit before processing.
 
 **Acceptance check:** Tests cover valid uploads and each invalid, oversized, malformed, encrypted, traversal, or suspiciously expanded archive case; rejected files do not reach the parser.
 
@@ -26,15 +26,15 @@
 
 ## [Stage 4] Select and order existing resume lines
 
-**Description:** Rank and select existing source lines for relevance and reorder them without creating or paraphrasing claims.
+**Description:** Rank, select, reorder, or drop whole existing source lines for relevance without trimming, creating, or paraphrasing claims. Trimming may be considered as a future extension.
 
 **Acceptance check:** Tests verify deterministic selection/order and demonstrate that every selected text fragment comes from source lines.
 
 ## [Stage 4] Verify output traceability
 
-**Description:** Check every non-empty visible resume line against normalized source lines or recorded contiguous trimmed spans, and retain mappings for review.
+**Description:** Check every non-empty visible resume line for exact normalized equality to one whole source line and retain its source identifier mapping. Also verify that bullets remain under their original entry, bullets and entries are reordered only within their allowed parent, and sections retain source order.
 
-**Acceptance check:** Valid unchanged, reordered, and trimmed lines pass; invented, modified, or unmapped text fails closed with no successful resume artifact.
+**Acceptance check:** Valid unchanged and reordered whole lines pass; partial, merged, invented, modified, or unmapped text fails closed with no successful resume artifact. Tests also confirm bullets stay within their source entry, entries stay within their source section, and section order is unchanged.
 
 ## [Stage 4] Export tailored DOCX, converted PDF, and match report
 

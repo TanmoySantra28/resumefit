@@ -10,7 +10,7 @@ Students and early-career developers applying to internships, entry-level roles,
 
 ## User scenarios
 
-1. **Internship applicant:** A student pastes an internship description and uploads a DOCX master resume. ResumeFit highlights relevant existing content and produces a tailored DOCX and match report.
+1. **Internship applicant:** A student pastes an internship description and uploads a DOCX master resume. ResumeFit highlights relevant existing content and produces a tailored DOCX and PDF copy plus a match report.
 2. **Early-career applicant:** A developer applying to several roles uses the same master resume to make separate versions, checking which requirements are supported by existing resume lines.
 3. **Careful reviewer:** A user compares the tailored result with the source, confirms every line is traceable, and rejects or revises a selection before using the file.
 
@@ -26,7 +26,7 @@ These are initial targets; validate them with representative DOCX files and user
 
 ## Explicit non-goals
 
-- Input and output are DOCX only; no PDF export or PDF input in this scope.
+- Input is DOCX only; PDF input is out of scope; PDF output is a conversion of the tailored DOCX.
 - English only.
 - One supported template style.
 - No accounts or sign-in.
